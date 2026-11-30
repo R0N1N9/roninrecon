@@ -909,7 +909,7 @@ footer a { text-decoration: none; }
   }
 
   /* ---------- Site settings ---------- */
-  var settings = { email: "roninsec42@proton.me", formspree_id: "" };
+  var settings = { email: "roninsec42@proton.me", web3forms_key: "287f165f-3f06-4655-a40e-93bfc927a20f" };
   function applySite(s) {
     for (var k in s) settings[k] = s[k];
     if (s.email) document.getElementById("email").textContent = s.email;
@@ -942,22 +942,34 @@ footer a { text-decoration: none; }
     a.addEventListener("click", function () { document.getElementById("cf-type").value = "Search and rescue / agency"; });
   });
 
-  /* ---------- Contact form (Formspree) ---------- */
+  /* ---------- Contact form (Web3Forms) ---------- */
   var form = document.getElementById("cf"), status = document.getElementById("cf-status"), send = document.getElementById("cf-send");
   function say(msg, cls) { status.textContent = msg; status.className = "status" + (cls ? " " + cls : ""); }
+  function val(id) { return document.getElementById(id).value.trim(); }
   form.addEventListener("submit", function (e) {
     e.preventDefault();
+    if (document.getElementById("cf-gotcha").value) return;
     var bad = Array.prototype.find.call(form.querySelectorAll("[required]"), function (f) { return !f.value.trim() || (f.type === "email" && !/^\S+@\S+\.\S+$/.test(f.value)); });
     if (bad) { say(bad.type === "email" ? "Enter a valid email so I can reply." : "Fill in your name, email and project details.", "err"); bad.focus(); return; }
-    if (!settings.formspree_id) {
+    if (!settings.web3forms_key) {
       say("The form isn't connected yet. Email " + settings.email + " and I'll get back to you.", "err");
       return;
     }
     send.disabled = true; say("Sending…");
-    fetch("https://formspree.io/f/" + encodeURIComponent(settings.formspree_id), {
-      method: "POST", body: new FormData(form), headers: { Accept: "application/json" }
+    var where = val("cf-where");
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        access_key: settings.web3forms_key,
+        subject: "[RoninRecon] " + val("cf-type") + ": " + val("cf-name"),
+        from_name: "RoninRecon website",
+        name: val("cf-name"), email: val("cf-email"), replyto: val("cf-email"),
+        inquiry: val("cf-type"), where_when: where || "Not given", message: val("cf-msg")
+      })
     }).then(function (r) {
-      if (!r.ok) throw new Error(r.status);
+      return r.json().then(function (d) { if (!r.ok || !d.success) throw new Error(r.status); });
+    }).then(function () {
       form.reset(); say("Message sent. I'll reply within a couple of days.", "ok");
     }).catch(function () {
       say("That didn't go through. Email " + settings.email + " instead.", "err");

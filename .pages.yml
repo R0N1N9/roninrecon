@@ -161,10 +161,10 @@ content:
       - name: email
         label: Contact email
         type: string
-      - name: formspree_id
-        label: Formspree form ID
+      - name: web3forms_key
+        label: Web3Forms access key
         type: string
-        description: The code after formspree.io/f/ in your form's endpoint. Leave empty to turn the form off.
+        description: Your Web3Forms access key; messages go to the email it was created with. Leave empty to turn the form off.
       - name: instagram
         label: Instagram handle (no @)
         type: string

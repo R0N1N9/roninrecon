@@ -38,15 +38,14 @@ The page also has Film, Services, Search & Rescue (ISR), Kit, About and Contact 
 Photo tips: export JPGs at about 2000 px on the long edge and under ~1 MB each. Put videos on
 YouTube or Vimeo and paste the link into **Video link**.
 
-## Turning on the contact form
+## The contact form
 
-The form sends through [Formspree](https://formspree.io), because GitHub Pages has no server.
+The form sends through [Web3Forms](https://web3forms.com), because GitHub Pages has no server.
+Messages go to the inbox the access key was created with (roninsec42@proton.me), with subjects
+that start with `[RoninRecon]`. Web3Forms forwards each message and doesn't store it.
 
-1. Make a free Formspree account and create a form. Use the email you want messages sent to.
-2. Copy the form ID: the code after `formspree.io/f/` in the endpoint.
-3. Paste it into **Contact & settings → Formspree form ID** in Pages CMS and save.
-
-Until an ID is set, the form asks visitors to email you instead.
+To use a different key, paste it into **Contact & settings → Web3Forms access key** in Pages CMS
+and save. Leave it empty and the form asks visitors to email you instead.
 
 ## Editing text by hand
 

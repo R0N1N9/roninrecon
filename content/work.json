@@ -10,6 +10,66 @@
     "crop": "center"
   },
   {
+    "title": "Silent disco in the smoke",
+    "category": "events",
+    "gear": "Sony A7C",
+    "location": "",
+    "image": "media/images/silent-disco-red.jpg",
+    "size": "wide",
+    "video_url": "",
+    "crop": "center"
+  },
+  {
+    "title": "Fist up under the trees",
+    "category": "events",
+    "gear": "Sony A7C",
+    "location": "",
+    "image": "media/images/fist-up-magenta.jpg",
+    "size": "tall",
+    "video_url": "",
+    "crop": "center"
+  },
+  {
+    "title": "Peony at last light",
+    "category": "nature",
+    "gear": "Sony A7C",
+    "location": "",
+    "image": "media/images/peony-blush.jpg",
+    "size": "tall",
+    "video_url": "",
+    "crop": "center"
+  },
+  {
+    "title": "Violet halo",
+    "category": "events",
+    "gear": "Sony A7C",
+    "location": "",
+    "image": "media/images/violet-halo.jpg",
+    "size": "tall",
+    "video_url": "",
+    "crop": "center"
+  },
+  {
+    "title": "Red room, looking down",
+    "category": "art",
+    "gear": "Sony A7C",
+    "location": "",
+    "image": "media/images/red-room-portrait.jpg",
+    "size": "tall",
+    "video_url": "",
+    "crop": "center"
+  },
+  {
+    "title": "Cockpit after dark",
+    "category": "events",
+    "gear": "Sony A7C",
+    "location": "",
+    "image": "media/images/cockpit-red.jpg",
+    "size": "wide",
+    "video_url": "",
+    "crop": "center"
+  },
+  {
     "title": "Bandshell, late light",
     "category": "art",
     "gear": "Sony A7C",

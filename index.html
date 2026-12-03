@@ -272,8 +272,8 @@ dialog.lb::backdrop { background: color-mix(in srgb, var(--ink) 94%, transparent
 .quote { margin: 0; display: grid; gap: 14px; }
 .quote blockquote { margin: 0; }
 .quote figcaption { color: var(--ranger-hi); }
-.sar .btn { border-color: color-mix(in srgb, var(--ranger-hi) 55%, transparent); }
-.sar .btn:hover { border-color: var(--bronze); }
+.sar .btn { background: var(--blood); border-color: var(--blood); color: #fff; }
+.sar .btn:hover { background: color-mix(in srgb, var(--blood) 82%, white); border-color: color-mix(in srgb, var(--blood) 82%, white); }
 .pattern { width: 100%; max-width: 460px; aspect-ratio: 1; justify-self: center; }
 .pattern svg { width: 100%; height: 100%; display: block; overflow: visible; }
 @media (max-width: 860px) { .sar-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; } .pattern { max-width: 340px; } }

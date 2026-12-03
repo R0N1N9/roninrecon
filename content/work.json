@@ -10,74 +10,14 @@
     "crop": "center"
   },
   {
-    "title": "Silent disco in the smoke",
-    "category": "events",
+    "title": "White on white",
+    "category": "landscape",
     "gear": "Sony A7C",
-    "location": "",
-    "image": "media/images/silent-disco-red.jpg",
-    "size": "wide",
-    "video_url": "",
-    "crop": "center"
-  },
-  {
-    "title": "Fist up under the trees",
-    "category": "events",
-    "gear": "Sony A7C",
-    "location": "",
-    "image": "media/images/fist-up-magenta.jpg",
+    "location": "White Sands NP, NM",
+    "image": "media/images/white-sands-dunes.jpg",
     "size": "tall",
-    "video_url": "",
-    "crop": "center"
-  },
-  {
-    "title": "Peony at last light",
-    "category": "nature",
-    "gear": "Sony A7C",
-    "location": "",
-    "image": "media/images/peony-blush.jpg",
-    "size": "tall",
-    "video_url": "",
-    "crop": "center"
-  },
-  {
-    "title": "Violet halo",
-    "category": "events",
-    "gear": "Sony A7C",
-    "location": "",
-    "image": "media/images/violet-halo.jpg",
-    "size": "tall",
-    "video_url": "",
-    "crop": "center"
-  },
-  {
-    "title": "Red room, looking down",
-    "category": "art",
-    "gear": "Sony A7C",
-    "location": "",
-    "image": "media/images/red-room-portrait.jpg",
-    "size": "tall",
-    "video_url": "",
-    "crop": "center"
-  },
-  {
-    "title": "Cockpit after dark",
-    "category": "events",
-    "gear": "Sony A7C",
-    "location": "",
-    "image": "media/images/cockpit-red.jpg",
-    "size": "wide",
-    "video_url": "",
-    "crop": "center"
-  },
-  {
-    "title": "Bandshell, late light",
-    "category": "art",
-    "gear": "Sony A7C",
-    "location": "Central Park, NY",
-    "image": "media/images/bandshell.jpg",
-    "size": "tall",
-    "video_url": "",
-    "crop": "center"
+    "crop": "center",
+    "video_url": ""
   },
   {
     "title": "Forester in the valley",
@@ -88,16 +28,6 @@
     "size": "wide",
     "video_url": "",
     "crop": "bottom"
-  },
-  {
-    "title": "Peacock",
-    "category": "wildlife",
-    "gear": "Sony A7C",
-    "location": "",
-    "image": "media/images/peacock.jpg",
-    "size": "tall",
-    "video_url": "",
-    "crop": "center"
   },
   {
     "title": "Rose, held",
@@ -120,12 +50,62 @@
     "crop": "center"
   },
   {
+    "title": "Water lily",
+    "category": "nature",
+    "gear": "Sony A7C",
+    "location": "",
+    "image": "media/images/water-lily.jpg",
+    "size": "tall",
+    "video_url": "",
+    "crop": "center"
+  },
+  {
     "title": "Trinidad Harbor",
     "category": "aerial",
     "gear": "Mavic 3",
     "location": "Trinidad, CA",
     "image": "media/images/trinidad-harbor.jpg",
     "size": "wide",
+    "video_url": "",
+    "crop": "center"
+  },
+  {
+    "title": "Bandshell, late light",
+    "category": "art",
+    "gear": "Sony A7C",
+    "location": "Central Park, NY",
+    "image": "media/images/bandshell.jpg",
+    "size": "tall",
+    "video_url": "",
+    "crop": "center"
+  },
+  {
+    "title": "Silent disco in the smoke",
+    "category": "events",
+    "gear": "Sony A7C",
+    "location": "",
+    "image": "media/images/silent-disco-red.jpg",
+    "size": "wide",
+    "video_url": "",
+    "crop": "center"
+  },
+  {
+    "title": "Peony at last light",
+    "category": "nature",
+    "gear": "Sony A7C",
+    "location": "",
+    "image": "media/images/peony-blush.jpg",
+    "size": "tall",
+    "video_url": "",
+    "crop": "center"
+  },
+  {
+    "title": "Peacock",
+    "category": "wildlife",
+    "gear": "Sony A7C",
+    "location": "",
+    "image": "media/images/peacock.jpg",
+    "size": "tall",
     "video_url": "",
     "crop": "center"
   },
@@ -150,14 +130,24 @@
     "crop": "center"
   },
   {
-    "title": "Water lily",
-    "category": "nature",
+    "title": "Violet halo",
+    "category": "events",
     "gear": "Sony A7C",
     "location": "",
-    "image": "media/images/water-lily.jpg",
+    "image": "media/images/violet-halo.jpg",
     "size": "tall",
     "video_url": "",
     "crop": "center"
+  },
+  {
+    "title": "Antelope Canyon",
+    "category": "landscape",
+    "gear": "",
+    "location": "Antelope Canyon, AZ",
+    "image": "media/images/antelope-canyon.jpg",
+    "size": "wide",
+    "crop": "center",
+    "video_url": ""
   },
   {
     "title": "Behind the brim",
@@ -190,12 +180,32 @@
     "crop": "center"
   },
   {
+    "title": "Hoodoos under the stars",
+    "category": "landscape",
+    "gear": "",
+    "location": "",
+    "image": "media/images/hoodoos-at-night.jpg",
+    "size": "wide",
+    "crop": "center",
+    "video_url": ""
+  },
+  {
     "title": "Legacy flight",
     "category": "events",
     "gear": "Sony A7C",
     "location": "F8F Bearcat & F/A-18F",
     "image": "media/images/legacy-flight.jpg",
     "size": "tall",
+    "video_url": "",
+    "crop": "center"
+  },
+  {
+    "title": "Cockpit after dark",
+    "category": "events",
+    "gear": "Sony A7C",
+    "location": "",
+    "image": "media/images/cockpit-red.jpg",
+    "size": "wide",
     "video_url": "",
     "crop": "center"
   },
@@ -230,6 +240,26 @@
     "crop": "center"
   },
   {
+    "title": "Fist up under the trees",
+    "category": "events",
+    "gear": "Sony A7C",
+    "location": "",
+    "image": "media/images/fist-up-magenta.jpg",
+    "size": "tall",
+    "video_url": "",
+    "crop": "center"
+  },
+  {
+    "title": "Red room, looking down",
+    "category": "art",
+    "gear": "Sony A7C",
+    "location": "",
+    "image": "media/images/red-room-portrait.jpg",
+    "size": "tall",
+    "video_url": "",
+    "crop": "center"
+  },
+  {
     "title": "Ice plant bloom",
     "category": "nature",
     "gear": "Sony A7C",
@@ -238,36 +268,6 @@
     "size": "tall",
     "video_url": "",
     "crop": "center"
-  },
-  {
-    "title": "Antelope Canyon",
-    "category": "landscape",
-    "gear": "",
-    "location": "Antelope Canyon, AZ",
-    "image": "media/images/antelope-canyon.jpg",
-    "size": "wide",
-    "crop": "center",
-    "video_url": ""
-  },
-  {
-    "title": "White on white",
-    "category": "landscape",
-    "gear": "Sony A7C",
-    "location": "White Sands NP, NM",
-    "image": "media/images/white-sands-dunes.jpg",
-    "size": "tall",
-    "crop": "center",
-    "video_url": ""
-  },
-  {
-    "title": "Hoodoos under the stars",
-    "category": "landscape",
-    "gear": "",
-    "location": "",
-    "image": "media/images/hoodoos-at-night.jpg",
-    "size": "wide",
-    "crop": "center",
-    "video_url": ""
   },
   {
     "title": "Night leaves",

@@ -2,7 +2,7 @@
 
 Travel photography, aerial film and FAA Part 107 drone work, from ground level to 400 feet.
 
-A [RoninSec](https://r0n1n9.github.io/roninsec/) brand. Live at https://r0n1n9.github.io/roninrecon/
+A [RoninSec](https://roninsec.org/) brand. Live at https://roninrecon.com/
 
 Static site, no build step. `.nojekyll` tells GitHub Pages to serve it as-is.
 

@@ -2,11 +2,12 @@
   {
     "name": "IntelScraperStudio",
     "kicker": "Photo & video workflow · In development",
-    "summary": "Imports, backs up and scores footage from Sony and DJI cards, then cuts it to music for Shorts, Reels and YouTube.",
+    "summary": "Backs up footage from Sony and DJI cards, scores every clip and photo, and cuts a story from each shoot to your music.",
     "points": [
       "Verified import to a library and a backup drive",
-      "Scores clips for focus, steadiness and light",
-      "Reads S-Log3, D-Log M, GPS and altitude metadata"
+      "Scores clips and photos for focus, steadiness and light",
+      "Cuts one finished video per shoot, timed to your music",
+      "Photo review with edits and export for Instagram"
     ],
     "tags": [
       "Python",
@@ -36,7 +37,7 @@
       "Photogrammetry"
     ],
     "image": "media/images/isr-triage.jpg",
-    "link": "",
-    "link_label": "Repository private for now"
+    "link": "https://github.com/R0N1N9/isrstudio",
+    "link_label": "View on GitHub"
   }
 ]

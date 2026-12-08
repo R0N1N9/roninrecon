@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RoninRecon</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="RoninRecon: travel photography, aerial film and FAA Part 107 drone work, from ground level to 400 feet AGL. A RoninSec brand.">
+<meta name="description" content="RoninRecon: travel photography, aerial film and FAA Part 107 drone work, from ground level to 400 feet AGL. By RoninSec.">
 <meta name="theme-color" content="#0e100f">
 <link rel="canonical" href="https://roninrecon.com/">
 <meta property="og:site_name" content="RoninRecon">
@@ -304,7 +304,7 @@ dialog.lb::backdrop { background: color-mix(in srgb, var(--ink) 94%, transparent
 .proj.noimg { grid-template-columns: minmax(0, 1fr); }
 .proj .body { padding: clamp(22px, 3vw, 36px); display: grid; gap: 14px; align-content: start; min-width: 0; }
 .proj .kicker { color: var(--bronze); }
-.proj h3 { font: 800 clamp(1.9rem, 3.4vw, 2.6rem)/.95 var(--display); text-transform: uppercase; margin: 0; }
+.proj h3 { overflow-wrap: anywhere; font: 800 clamp(1.9rem, 3.4vw, 2.6rem)/.95 var(--display); text-transform: uppercase; margin: 0; }
 .proj p { margin: 0; color: var(--dim); max-width: 40rem; }
 .proj ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
 .proj li { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 10px; font-size: .95rem; }
@@ -379,13 +379,23 @@ form.cf { background: var(--ink); padding: clamp(20px, 3vw, 32px); display: grid
 
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 28px; color: var(--dim); }
 footer a { text-decoration: none; }
+.by { font: 500 .78rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); text-decoration: none; white-space: nowrap; }
+.by b { color: var(--bone); font-weight: 500; border-bottom: 1px solid color-mix(in srgb, var(--bronze) 60%, transparent); padding-bottom: 2px; }
+.by:hover b { color: var(--bronze); border-color: var(--bronze); }
+.brand { display: flex; align-items: baseline; gap: 14px; }
+footer .by { font-size: .9rem; }
+@media (max-width: 380px) { .mark b { font-size: 1.2rem; } .nav { gap: 10px; } .nav a { letter-spacing: .04em; } }
+@media (max-width: 600px) { .brand { flex-direction: column; align-items: flex-start; gap: 5px; } .brand .by { font-size: .64rem; } }
 </style>
 </head>
 <body>
 
 <header class="top">
   <div class="wrap">
-    <a class="mark" href="#top" aria-label="RoninRecon home"><span class="rec" aria-hidden="true"></span><b>Ronin<span>Recon</span></b></a>
+    <div class="brand">
+      <a class="mark" href="#top" aria-label="RoninRecon home"><span class="rec" aria-hidden="true"></span><b>Ronin<span>Recon</span></b></a>
+      <a class="by" href="https://roninsec.org/" target="_blank" rel="noopener">by <b>RoninSec</b> <span aria-hidden="true">↗</span></a>
+    </div>
     <nav class="nav" aria-label="Sections">
       <a href="#work">Work</a>
       <a class="opt" href="#film">Film</a>
@@ -649,7 +659,7 @@ footer a { text-decoration: none; }
 <footer>
   <div class="wrap">
     <span class="mono">© <span id="yr">2026</span> RoninRecon</span>
-    <a class="mono" href="https://roninsec.org/">A RoninSec brand <span aria-hidden="true">↗</span></a>
+    <a class="by" href="https://roninsec.org/" target="_blank" rel="noopener">by <b>RoninSec</b> <span aria-hidden="true">↗</span></a>
   </div>
 </footer>
 

@@ -90,6 +90,46 @@
     "crop": "center"
   },
   {
+    "title": "Salvation Mountain",
+    "category": "aerial",
+    "gear": "",
+    "location": "Niland, CA",
+    "image": "media/images/salvation-mountain.jpg",
+    "size": "wide",
+    "crop": "center",
+    "video_url": ""
+  },
+  {
+    "title": "Tire tracks on salt",
+    "category": "aerial",
+    "gear": "Mavic 3",
+    "location": "Bonneville Salt Flats, UT",
+    "image": "media/images/bonneville-salt-flats.jpg",
+    "size": "normal",
+    "crop": "center",
+    "video_url": ""
+  },
+  {
+    "title": "World Golf Village",
+    "category": "aerial",
+    "gear": "Mavic 3",
+    "location": "St. Augustine, FL",
+    "image": "media/images/world-golf-village.jpg",
+    "size": "normal",
+    "crop": "center",
+    "video_url": ""
+  },
+  {
+    "title": "Mount Hood",
+    "category": "aerial",
+    "gear": "Mavic 3",
+    "location": "Oregon",
+    "image": "media/images/mount-hood.jpg",
+    "size": "wide",
+    "crop": "center",
+    "video_url": ""
+  },
+  {
     "title": "Peony at last light",
     "category": "nature",
     "gear": "Sony A7C",

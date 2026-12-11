@@ -190,6 +190,36 @@
     "video_url": ""
   },
   {
+    "title": "Road to Monument Valley",
+    "category": "aerial",
+    "gear": "",
+    "location": "Monument Valley, UT",
+    "image": "media/images/monument-valley-road.jpg",
+    "size": "normal",
+    "crop": "center",
+    "video_url": ""
+  },
+  {
+    "title": "South Point",
+    "category": "aerial",
+    "gear": "Mavic 3",
+    "location": "Ka Lae, HI",
+    "image": "media/images/south-point-coast.jpg",
+    "size": "normal",
+    "crop": "center",
+    "video_url": ""
+  },
+  {
+    "title": "Frozen bubbles",
+    "category": "aerial",
+    "gear": "Mavic 3",
+    "location": "",
+    "image": "media/images/frozen-bubbles.jpg",
+    "size": "normal",
+    "crop": "center",
+    "video_url": ""
+  },
+  {
     "title": "Peony at last light",
     "category": "nature",
     "gear": "Sony A7C",

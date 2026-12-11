@@ -300,14 +300,14 @@
     "crop": "center"
   },
   {
-    "title": "Queen Anne's lace",
+    "title": "Midnight green",
     "category": "nature",
     "gear": "Sony A7C",
     "location": "",
-    "image": "media/images/queen-annes-lace.jpg",
+    "image": "media/images/night-leaves.jpg",
     "size": "tall",
-    "video_url": "",
-    "crop": "center"
+    "crop": "center",
+    "video_url": ""
   },
   {
     "title": "Hoodoos under the stars",
@@ -400,16 +400,6 @@
     "crop": "center"
   },
   {
-    "title": "Night leaves",
-    "category": "nature",
-    "gear": "Sony A7C",
-    "location": "",
-    "image": "media/images/night-leaves.jpg",
-    "size": "tall",
-    "crop": "center",
-    "video_url": ""
-  },
-  {
     "title": "Dunes at blue hour",
     "category": "landscape",
     "gear": "",
@@ -425,17 +415,7 @@
     "gear": "Mavic 3",
     "location": "",
     "image": "media/images/sea-stacks-top-down.jpg",
-    "size": "normal",
-    "video_url": "",
-    "crop": "center"
-  },
-  {
-    "title": "Driftwood shelter",
-    "category": "landscape",
-    "gear": "Sony A7C",
-    "location": "",
-    "image": "media/images/driftwood-shelter.jpg",
-    "size": "normal",
+    "size": "wide",
     "video_url": "",
     "crop": "center"
   },
@@ -450,12 +430,22 @@
     "video_url": ""
   },
   {
+    "title": "Driftwood shelter",
+    "category": "landscape",
+    "gear": "Sony A7C",
+    "location": "",
+    "image": "media/images/driftwood-shelter.jpg",
+    "size": "normal",
+    "video_url": "",
+    "crop": "center"
+  },
+  {
     "title": "Surf and stone",
     "category": "nature",
     "gear": "Sony A7C",
     "location": "",
     "image": "media/images/surf-foam.jpg",
-    "size": "normal",
+    "size": "wide",
     "video_url": "",
     "crop": "center"
   }

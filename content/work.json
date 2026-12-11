@@ -130,6 +130,66 @@
     "video_url": ""
   },
   {
+    "title": "Seven Magic Mountains",
+    "category": "art",
+    "gear": "Sony A7C",
+    "location": "Las Vegas, NV",
+    "image": "media/images/seven-magic-mountains.jpg",
+    "size": "wide",
+    "crop": "center",
+    "video_url": ""
+  },
+  {
+    "title": "Lava fountain",
+    "category": "nature",
+    "gear": "Sony A7C",
+    "location": "",
+    "image": "media/images/lava-fountain.jpg",
+    "size": "tall",
+    "crop": "center",
+    "video_url": ""
+  },
+  {
+    "title": "Igloo City",
+    "category": "art",
+    "gear": "Sony A7C",
+    "location": "Cantwell, AK",
+    "image": "media/images/igloo-city.jpg",
+    "size": "wide",
+    "crop": "center",
+    "video_url": ""
+  },
+  {
+    "title": "Breaking green",
+    "category": "nature",
+    "gear": "Sony A7C",
+    "location": "",
+    "image": "media/images/breaking-wave.jpg",
+    "size": "tall",
+    "crop": "center",
+    "video_url": ""
+  },
+  {
+    "title": "Pelicans and cormorants",
+    "category": "wildlife",
+    "gear": "Sony A7C",
+    "location": "",
+    "image": "media/images/pelicans-and-cormorants.jpg",
+    "size": "tall",
+    "crop": "center",
+    "video_url": ""
+  },
+  {
+    "title": "Falling water",
+    "category": "art",
+    "gear": "Sony A7C",
+    "location": "",
+    "image": "media/images/falling-water-710.jpg",
+    "size": "tall",
+    "crop": "center",
+    "video_url": ""
+  },
+  {
     "title": "Peony at last light",
     "category": "nature",
     "gear": "Sony A7C",

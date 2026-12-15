@@ -33,8 +33,8 @@ cat > "$out/README.md" <<MD
 # RoninRecon (permanent mirror)
 
 Read-only copy of https://roninrecon.com/, served at ${mirror}.
-Built automatically from R0N1N9/roninrecon by .github/workflows/mirror.yml.
-Edit the source repo, not this one: every sync replaces this repo's contents.
+Built from R0N1N9/roninrecon by the sync workflow in R0N1N9/r0n1n9.github.io.
+Edit the source repo: every sync replaces this copy.
 MD
 
 if grep -r --include='*.html' --include='*.json' 'roninrecon\.com/' "$out" | grep -qv 'mirror-note'; then

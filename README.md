@@ -28,6 +28,19 @@ The page also has Film, Services, Search & Rescue (ISR), Kit, About and Contact 
 | `index.html` | Layout, styles, and the fixed text (hero, services, SAR, kit, about) |
 | `.pages.yml` | Settings for the browser editor |
 
+## Permanent mirror
+
+A copy of the site lives at https://r0n1n9.github.io/roninrecon-mirror/ with no custom domain, so it
+keeps working even if roninrecon.com lapses. `.github/workflows/mirror.yml` rebuilds it on every push
+to `main` (or run it by hand from the Actions tab): `scripts/build-mirror.sh` copies the site without
+`CNAME`, points absolute `https://roninrecon.com/` links at the mirror and swaps the footer note between
+the `<!--mirror-note-->` markers, then the job force-pushes one commit to `R0N1N9/roninrecon-mirror`.
+
+One-time setup: a public repo `R0N1N9/roninrecon-mirror` with Pages serving `main` / root, an SSH
+deploy key with write access on that repo, and its private half in this repo's secret
+`MIRROR_DEPLOY_KEY`. Without the secret the workflow skips. GitHub Pages limits: 1 GB per site,
+100 MB per file, about 100 GB of traffic a month.
+
 ## Editing in the browser (Pages CMS)
 
 1. Go to https://app.pagescms.org and sign in with GitHub.

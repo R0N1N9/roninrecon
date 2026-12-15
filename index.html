@@ -384,6 +384,8 @@ footer a { text-decoration: none; }
 .by:hover b { color: var(--bronze); border-color: var(--bronze); }
 .brand { display: flex; align-items: baseline; gap: 14px; }
 footer .by { font-size: .9rem; }
+footer .perm { font-size: .78rem; letter-spacing: .02em; text-transform: none; color: var(--dim); overflow-wrap: anywhere; }
+footer .perm:hover { color: var(--bronze); }
 @media (max-width: 380px) { .mark b { font-size: 1.2rem; } .nav { gap: 10px; } .nav a { letter-spacing: .04em; } }
 @media (max-width: 600px) { .brand { flex-direction: column; align-items: flex-start; gap: 5px; } .brand .by { font-size: .64rem; } }
 </style>
@@ -659,6 +661,7 @@ footer .by { font-size: .9rem; }
 <footer>
   <div class="wrap">
     <span class="mono">© <span id="yr">2026</span> RoninRecon</span>
+    <!--mirror-note--><a class="perm mono" href="https://r0n1n9.github.io/roninrecon-mirror/" title="This site's permanent address, kept in sync automatically">Permanent address: r0n1n9.github.io/roninrecon-mirror</a><!--/mirror-note-->
     <a class="by" href="https://roninsec.org/" target="_blank" rel="noopener">by <b>RoninSec</b> <span aria-hidden="true">↗</span></a>
   </div>
 </footer>

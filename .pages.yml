@@ -87,6 +87,22 @@ content:
         label: Video link
         type: string
         description: Optional YouTube or Vimeo link. The tile opens the video instead of the photo.
+      - name: print_url
+        label: Print checkout link
+        type: string
+        description: Portfolio pieces only. Paste the https:// link where this photo's print is sold (a Stripe Payment Link, for example). Leave empty and nothing is offered.
+      - name: print_price
+        label: Print price label
+        type: string
+        description: Shown on the button, e.g. From $60. Optional.
+      - name: download_url
+        label: Digital download checkout link
+        type: string
+        description: Optional https:// link to a checkout that delivers the file. Leave empty to sell prints only.
+      - name: download_price
+        label: Download price label
+        type: string
+        description: Shown on the button, e.g. $15. Optional.
 
   - name: film
     label: Film (YouTube reels)
@@ -174,3 +190,7 @@ content:
       - name: base
         label: Based
         type: string
+      - name: shop_note
+        label: Print shop note
+        type: string
+        description: One line shown under the buy buttons, e.g. paper, sizes and where you ship. Leave empty for none.

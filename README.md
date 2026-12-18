@@ -21,7 +21,7 @@ The page also has Film, Services, Search & Rescue (ISR), Kit, About and Contact 
 
 | File | What it controls |
 |---|---|
-| `content/work.json` | Portfolio tiles: photos, video links, captions, filters |
+| `content/work.json` | Portfolio tiles: photos, video links, captions, filters, print checkout links |
 | `content/projects.json` | Project cards (ISR tools, IntelScraperStudio, …) |
 | `content/site.json` | Contact email, Formspree form ID, social handles |
 | `media/images/` | Uploaded photos and screenshots |
@@ -48,6 +48,35 @@ roninsec.org. Every 6 hours, or when run by hand, it checks out this repo and ru
 
 Photo tips: export JPGs at about 2000 px on the long edge and under ~1 MB each. Put videos on
 YouTube or Vimeo and paste the link into **Video link**.
+
+## Selling prints
+
+A tile sells a print when it has a **Print checkout link** in Pages CMS (`print_url` in
+`content/work.json`). The tile gets a Print tag, the photo viewer gets a **Buy a print** button that
+opens the link in a new tab, and a **For sale** filter appears. Tiles with no link look exactly as
+before, so only the pieces you choose are offered. **Digital download checkout link**
+(`download_url`) works the same way.
+
+A photo with no print link shows **Request a print or digital copy** in the viewer instead. It
+fills the contact form with the photo's name and the Prints type, so the request arrives in the
+same inbox as every other message.
+
+The site takes no payments and holds no keys. Each link is any `https://` checkout you control:
+
+1. In Stripe, create a product for the photo (one price per size) and a Payment Link for it, with
+   **Collect shipping address** turned on.
+2. Paste the link into the tile's **Print checkout link**, and a label such as `From $60` into
+   **Print price label**.
+3. When Stripe emails you an order, place it with the print lab (Prodigi's manual order form:
+   pick the paper and size, upload the full-resolution master, enter the buyer's address). The lab
+   prints and ships it.
+
+The photos in `media/images/` are web-sized (about 2000 px). Print from the full-resolution
+masters, which stay off this repo.
+
+A Stripe Payment Link does not hand over a file by itself, so point **Digital download checkout
+link** at a checkout that delivers one. **Contact & settings → Print shop note** is one optional
+line under the buttons (paper, sizes, where you ship).
 
 ## The contact form
 

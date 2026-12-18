@@ -1,0 +1,6 @@
+{
+  "name": "roninrecon-shop",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}

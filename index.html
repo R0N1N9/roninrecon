@@ -46,6 +46,7 @@
   --bronze: #bb8b56;
   --blood: #a3302a;      /* dark red, used sparingly */
   --blood-hi: #d2685f;
+  --sec: #B03A36;        /* RoninSec brand red: the "Sec" in the byline, same as roninsec.org */
   --display: "Big Shoulders Display", "Arial Narrow", Impact, sans-serif;
   --body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -58,6 +59,8 @@ html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 [hidden] { display: none !important; }
 img { max-width: 100%; height: auto; }
+/* Photos: no drag-to-save, no long-press save sheet. A speed bump, not a lock. */
+.shot img, .hero-shot img, .lb img, .portrait img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 body {
   margin: 0;
   background: var(--ink);
@@ -386,6 +389,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 footer a { text-decoration: none; }
 .by { font: 500 .78rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--dim); text-decoration: none; white-space: nowrap; }
 .by b { color: var(--bone); font-weight: 500; border-bottom: 1px solid color-mix(in srgb, var(--bronze) 60%, transparent); padding-bottom: 2px; }
+.by b span { color: var(--sec); }
 .by:hover b { color: var(--bronze); border-color: var(--bronze); }
 .brand { display: flex; align-items: baseline; gap: 14px; }
 footer .by { font-size: .9rem; }
@@ -401,7 +405,7 @@ footer .perm:hover { color: var(--bronze); }
   <div class="wrap">
     <div class="brand">
       <a class="mark" href="#top" aria-label="RoninRecon home"><span class="rec" aria-hidden="true"></span><b>Ronin<span>Recon</span></b></a>
-      <a class="by" href="https://roninsec.org/" target="_blank" rel="noopener">by <b>RoninSec</b> <span aria-hidden="true">↗</span></a>
+      <a class="by" href="https://roninsec.org/" target="_blank" rel="noopener">by <b>Ronin<span>Sec</span></b> <span aria-hidden="true">↗</span></a>
     </div>
     <nav class="nav" aria-label="Sections">
       <a href="#work">Work</a>
@@ -667,7 +671,7 @@ footer .perm:hover { color: var(--bronze); }
   <div class="wrap">
     <span class="mono">© <span id="yr">2026</span> RoninRecon</span>
     <!--mirror-note--><a class="perm mono" href="https://r0n1n9.github.io/roninrecon-mirror/" title="This site's permanent address, kept in sync automatically">Permanent address: r0n1n9.github.io/roninrecon-mirror</a><!--/mirror-note-->
-    <a class="by" href="https://roninsec.org/" target="_blank" rel="noopener">by <b>RoninSec</b> <span aria-hidden="true">↗</span></a>
+    <a class="by" href="https://roninsec.org/" target="_blank" rel="noopener">by <b>Ronin<span>Sec</span></b> <span aria-hidden="true">↗</span></a>
   </div>
 </footer>
 
@@ -991,6 +995,12 @@ footer .perm:hover { color: var(--bronze); }
     if (r[2].status === "fulfilled") applySite(r[2].value || {});
   });
   paintAll();
+
+  /* ---------- Photos: block right-click save and drag-to-save ---------- */
+  var PHOTO = ".shot, .hero-shot, #lb-img, .portrait";
+  function onPhoto(e) { return e.target.closest && e.target.closest(PHOTO); }
+  document.addEventListener("contextmenu", function (e) { if (onPhoto(e)) e.preventDefault(); });
+  document.addEventListener("dragstart", function (e) { if (e.target.tagName === "IMG") e.preventDefault(); });
 
   /* ---------- Copy email ---------- */
   var copyBtn = document.getElementById("copy"), emailEl = document.getElementById("email");

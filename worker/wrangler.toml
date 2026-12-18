@@ -1,0 +1,17 @@
+# Deploy from this folder with:  npx wrangler deploy
+# Then add the key:              npx wrangler secret put STRIPE_SECRET_KEY
+name = "roninrecon-shop"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Sites allowed to use this shop. The first one is where prices are read from.
+SITES = "https://roninrecon.com/,https://r0n1n9.github.io/roninrecon-mirror/"
+# STRIPE_AUTOMATIC_TAX = "true"   # once Stripe Tax is set up
+
+# Digital downloads: a private R2 bucket holding <photo-id>.jpg masters. Create it first with
+#   npx wrangler r2 bucket create roninrecon-masters
+# then remove the # from the three lines below.
+# [[r2_buckets]]
+# binding = "MASTERS"
+# bucket_name = "roninrecon-masters"

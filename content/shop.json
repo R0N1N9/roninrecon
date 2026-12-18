@@ -1,0 +1,13 @@
+{
+  "enabled": false,
+  "checkout_url": "",
+  "currency": "usd",
+  "prints": [
+    { "id": "small", "label": "8 × 12 in", "price": 0 },
+    { "id": "medium", "label": "12 × 18 in", "price": 0 },
+    { "id": "large", "label": "16 × 24 in", "price": 0 },
+    { "id": "xl", "label": "20 × 30 in", "price": 0 }
+  ],
+  "digital": { "label": "Digital download, personal use", "price": 0 },
+  "shipping": { "label": "Tracked shipping, U.S.", "price": 0, "countries": ["US"] }
+}

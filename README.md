@@ -23,6 +23,8 @@ The page also has Film, Services, Search & Rescue (ISR), Kit, About and Contact 
 |---|---|
 | `content/work.json` | Portfolio tiles: photos, video links, captions, filters, print checkout links |
 | `content/projects.json` | Project cards (ISR tools, IntelScraperStudio, …) |
+| `content/shop.json` | Shop: open or closed, print sizes, prices, shipping |
+| `worker/` | Checkout service for the shop (Cloudflare Worker, holds the Stripe key) |
 | `content/site.json` | Contact email, Formspree form ID, social handles |
 | `media/images/` | Uploaded photos and screenshots |
 | `index.html` | Layout, styles, and the fixed text (hero, services, SAR, kit, about) |
@@ -50,34 +52,63 @@ Photo tips: export JPGs at 2000 px on the long edge or less and under ~1 MB each
 [Protecting the photos](#protecting-the-photos). Put videos on
 YouTube or Vimeo and paste the link into **Video link**.
 
-## Selling prints
+## Selling prints and downloads
 
-A tile sells a print when it has a **Print checkout link** in Pages CMS (`print_url` in
-`content/work.json`). The tile gets a Print tag, the photo viewer gets a **Buy a print** button that
-opens the link in a new tab, and a **For sale** filter appears. Tiles with no link look exactly as
-before, so only the pieces you choose are offered. **Digital download checkout link**
-(`download_url`) works the same way.
+Visitors open a photo, pick a print size or the digital download, add it to a cart and pay on
+Stripe's checkout page. A print order asks for a shipping address there; a download-only order
+goes straight to payment. The site itself takes no payments and holds no keys.
 
-A photo with no print link shows **Request a print or digital copy** in the viewer instead. It
-fills the contact form with the photo's name and the Prints type, so the request arrives in the
-same inbox as every other message.
+| Where | What you set |
+|---|---|
+| Pages CMS → **Shop** (`content/shop.json`) | Open or closed, print sizes and prices, download price, flat shipping, countries |
+| Pages CMS → **Portfolio** → a photo | **Sell prints of this photo**, **Sell a digital download of this photo** |
+| `worker/` | The checkout service, a Cloudflare Worker that holds the Stripe key |
 
-The site takes no payments and holds no keys. Each link is any `https://` checkout you control:
+Only photos you tick are sold, and a size priced 0 is not offered. A ticked photo gets a Print
+tag and a place under the **For sale** filter. Every other photo shows **Request a print or
+digital copy**, which fills the contact form with the photo's name. The shop stays hidden until
+it is open *and* has a checkout service address.
 
-1. In Stripe, create a product for the photo (one price per size) and a Payment Link for it, with
-   **Collect shipping address** turned on.
-2. Paste the link into the tile's **Print checkout link**, and a label such as `From $60` into
-   **Print price label**.
-3. When Stripe emails you an order, place it with the print lab (Prodigi's manual order form:
-   pick the paper and size, upload the full-resolution master, enter the buyer's address). The lab
-   prints and ships it.
+### Turning it on
 
-The photos in `media/images/` are web-sized (about 2000 px). Print from the full-resolution
-masters, which stay off this repo.
+1. Create a Stripe account, then a restricted key with **Checkout Sessions: Write**.
+2. Deploy the checkout service and give it the key:
+   ```sh
+   cd worker
+   npx wrangler deploy
+   npx wrangler secret put STRIPE_SECRET_KEY
+   ```
+3. In Pages CMS → **Shop**, paste the Worker's `https://…workers.dev` address into **Checkout
+   service address**, set the prices and shipping, and turn on **Shop is open**.
+4. Tick **Sell prints** on the photos you want to offer.
 
-A Stripe Payment Link does not hand over a file by itself, so point **Digital download checkout
-link** at a checkout that delivers one. **Contact & settings → Print shop note** is one optional
-line under the buttons (paper, sizes, where you ship).
+The Worker reads prices from the live `content/shop.json` and `content/work.json` on every order,
+so a price change in Pages CMS needs no redeploy and a tampered cart can't change what is charged.
+Use a `sk_test_…` key first: Stripe's test card `4242 4242 4242 4242` runs the whole flow for free.
+
+### When an order comes in
+
+Stripe emails you and shows the order under Payments, with one line per item such as
+`moonlit-switchbacks | Print, 12 × 18 in x1` and the shipping address. Place it with the print lab
+(Prodigi's manual order form: pick the paper and size, upload the full-resolution master, enter
+the buyer's address). The lab prints and ships it. The photos in `media/images/` are web-sized;
+always print from the masters, which stay off this repo.
+
+### Digital downloads
+
+After paying, the buyer lands back on the site with a download link. For that the Worker needs the
+masters in a private Cloudflare R2 bucket, one file per photo named like the site image
+(`moonlit-switchbacks.jpg`); see the commented lines in `worker/wrangler.toml`. A link only works
+for the order that paid for that photo. Without the bucket, the buyer is told the file will be
+emailed within a day, and sending it is on you.
+
+### One-off links
+
+A photo can instead carry its own **Print checkout link** or **Digital download checkout link**
+(any `https://` checkout, such as a Stripe Payment Link). It shows as a Buy button that opens the
+link, outside the cart.
+
+Tests for the checkout service: `cd worker && npm test`.
 
 ## Protecting the photos
 

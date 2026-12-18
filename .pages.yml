@@ -87,10 +87,18 @@ content:
         label: Video link
         type: string
         description: Optional YouTube or Vimeo link. The tile opens the video instead of the photo.
+      - name: sell_print
+        label: Sell prints of this photo
+        type: boolean
+        description: Portfolio pieces only. Adds this photo to the shop in every print size priced under Shop.
+      - name: sell_digital
+        label: Sell a digital download of this photo
+        type: boolean
+        description: Adds the digital download option, at the price set under Shop.
       - name: print_url
         label: Print checkout link
         type: string
-        description: Portfolio pieces only. Paste the https:// link where this photo's print is sold (a Stripe Payment Link, for example). Leave empty and nothing is offered.
+        description: Only for a one-off sold outside the shop. Paste the https:// link where this photo's print is sold (a Stripe Payment Link, for example).
       - name: print_price
         label: Print price label
         type: string
@@ -194,3 +202,67 @@ content:
         label: Print shop note
         type: string
         description: One line shown under the buy buttons, e.g. paper, sizes and where you ship. Leave empty for none.
+
+  - name: shop
+    label: Shop (prints & downloads)
+    type: file
+    path: content/shop.json
+    format: json
+    fields:
+      - name: enabled
+        label: Shop is open
+        type: boolean
+        description: Turn off to hide the cart and every Add to cart button at once.
+      - name: checkout_url
+        label: Checkout service address
+        type: string
+        description: The https:// address of the roninrecon-shop Worker. Empty means the shop stays hidden.
+      - name: currency
+        label: Currency
+        type: string
+        description: Three-letter code, e.g. usd.
+      - name: prints
+        label: Print sizes
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Short id
+            type: string
+            required: true
+            description: One lowercase word, e.g. small. Don't change it once orders exist.
+          - name: label
+            label: Size shown to buyers
+            type: string
+            required: true
+          - name: price
+            label: Price
+            type: number
+            description: In whole currency units, e.g. 85. A size priced 0 is not offered.
+      - name: digital
+        label: Digital download
+        type: object
+        fields:
+          - name: label
+            label: Name shown to buyers
+            type: string
+          - name: price
+            label: Price
+            type: number
+            description: 0 means downloads are not offered.
+      - name: shipping
+        label: Shipping (print orders only)
+        type: object
+        fields:
+          - name: label
+            label: Name shown to buyers
+            type: string
+          - name: price
+            label: Flat price per order
+            type: number
+            description: 0 means free shipping.
+          - name: countries
+            label: Countries you ship to
+            type: string
+            list: true
+            description: Two-letter codes, e.g. US.

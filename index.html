@@ -796,12 +796,26 @@ footer .perm:hover { color: var(--bronze); }
     return el("a", { class: "btn" + (primary ? " primary" : ""), href: url, target: "_blank", rel: "noopener" },
       [document.createTextNode(label), price ? el("span", { class: "p", text: price }) : null, document.createTextNode(" ↗")]);
   }
+  /* No checkout link yet: hand the photo's name to the contact form instead. */
+  function askBtn(it, label) {
+    var b = el("button", { class: "btn", type: "button", text: label });
+    b.addEventListener("click", function () {
+      var msg = document.getElementById("cf-msg"), line = "Photo: " + (it.title || it.image) + "\nSize and paper, or digital copy: ";
+      document.getElementById("cf-type").value = "Prints";
+      if (msg.value.indexOf(line) === -1) msg.value = line + (msg.value ? "\n\n" + msg.value : "");
+      lb.close();
+      form.scrollIntoView();
+      document.getElementById("cf-name").focus({ preventScroll: true });
+    });
+    return b;
+  }
   function showBuy(it) {
     var pr = shopUrl(it.print_url), dl = shopUrl(it.download_url);
     lbBuy.textContent = "";
-    lbBuy.hidden = !(pr || dl);
+    lbBuy.hidden = false;
     if (pr) lbBuy.appendChild(buyBtn("Buy a print", it.print_price, pr, true));
     if (dl) lbBuy.appendChild(buyBtn("Digital download", it.download_price, dl, !pr));
+    if (!pr) lbBuy.appendChild(askBtn(it, dl ? "Request a print" : "Request a print or digital copy"));
     if ((pr || dl) && settings.shop_note) lbBuy.appendChild(el("p", { class: "note mono", text: settings.shop_note }));
   }
   document.getElementById("lb-close").addEventListener("click", function () { lb.close(); });

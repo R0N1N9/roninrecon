@@ -57,6 +57,10 @@ opens the link in a new tab, and a **For sale** filter appears. Tiles with no li
 before, so only the pieces you choose are offered. **Digital download checkout link**
 (`download_url`) works the same way.
 
+A photo with no print link shows **Request a print or digital copy** in the viewer instead. It
+fills the contact form with the photo's name and the Prints type, so the request arrives in the
+same inbox as every other message.
+
 The site takes no payments and holds no keys. Each link is any `https://` checkout you control:
 
 1. In Stripe, create a product for the photo (one price per size) and a Payment Link for it, with

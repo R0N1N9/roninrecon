@@ -46,7 +46,8 @@ roninsec.org. Every 6 hours, or when run by hand, it checks out this repo and ru
 3. Edit **Portfolio**, **Projects** or **Contact & settings**. Upload photos from the image field.
 4. Save. The change is committed to GitHub and the live site updates within a minute or two.
 
-Photo tips: export JPGs at about 2000 px on the long edge and under ~1 MB each. Put videos on
+Photo tips: export JPGs at 2000 px on the long edge or less and under ~1 MB each, then see
+[Protecting the photos](#protecting-the-photos). Put videos on
 YouTube or Vimeo and paste the link into **Video link**.
 
 ## Selling prints
@@ -77,6 +78,29 @@ masters, which stay off this repo.
 A Stripe Payment Link does not hand over a file by itself, so point **Digital download checkout
 link** at a checkout that delivers one. **Contact & settings → Print shop note** is one optional
 line under the buttons (paper, sizes, where you ship).
+
+## Protecting the photos
+
+Anything a browser can show can be screenshotted, so these are speed bumps, not locks:
+
+- **Web size only.** Site photos are capped at 2000 px on the long edge. Full-resolution masters
+  stay off this repo and only go to the print lab or a buyer.
+- **Copyright in the file** and a small `© RoninRecon` mark in the lower right corner.
+- **No right-click save or drag-to-save** on photos.
+
+After adding photos, run this before committing (Pillow 10.1 or newer, `pip install Pillow`):
+
+```sh
+python3 scripts/protect-images.py           # resize, mark and tag anything new
+python3 scripts/protect-images.py --check   # list files that still need it
+```
+
+It skips files it has already handled. Photos uploaded through Pages CMS arrive unprotected, so
+run it after those too.
+
+To look for copies, drop a photo into [Google Lens](https://lens.google.com) or
+[TinEye](https://tineye.com) every few months, starting with the pieces that sell. If one turns up
+somewhere it shouldn't, the copyright in the file and your master are the proof you made it.
 
 ## The contact form
 
